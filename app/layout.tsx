@@ -8,7 +8,7 @@ const _poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '70
 const _nunito = Nunito({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-nunito' })
 
 export const metadata: Metadata = {
-  title: 'Parque Acuatico Dios Padre',
+  title: 'Parque Acuático Dios Padre',
   description: 'Descubre las mejores atracciones acuaticas en el Parque Acuatico Dios Padre. Toboganes, alberca de olas y mucho mas para toda la familia.',
   keywords:[
     'parque acuático dios padre',
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     images:[
       //incluir imagenes de todo 
       {
-        url:'',
+        url:'/images/hero-descktop.jpg',
         width:120,
         height:630,
         alt:'Vista aérea del Parque Acuático Dios Padre'
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
 
   twitter:{
     card:'summary_large_image',
-    title:'Parque Acuatico Dios Padre',
+    title:'Parque Acuático Dios Padre',
     description:'Diversión acuática en Ixmiquilpan, Hidalgo.',
     images:[]
   }
