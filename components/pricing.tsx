@@ -59,7 +59,7 @@ export function Pricing() {
             {/* Entrada General */}
             <div className="relative flex flex-col items-center rounded-xl border border-[#62B5E5] bg-[#ffffff] p-8 shadow-md">
               <span className="absolute -top-3 rounded-full bg-[#FFD100] px-4 py-1 text-xs font-semibold text-[#6B3D2E]">
-                Acceso publico
+                Acceso público
               </span>
               <h3 className="text-lg font-bold text-[#6B3D2E] mb-1">Entrada General</h3>
               <p className="text-sm text-[#6B3D2E]/70 font-serif mb-5 text-center">
@@ -130,7 +130,7 @@ export function Pricing() {
                 <Baby className="h-5 w-5 text-[#62B5E5]" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#6B3D2E]">Niños menores de 1 metro</p>
+                <p className="text-sm font-semibold text-[#6B3D2E]">Niños y niñas menores de 1 metro</p>
                 <p className="text-xs text-[#6B3D2E]/70 font-serif">Entran completamente gratis</p>
               </div>
             </div>
