@@ -18,43 +18,26 @@ export function CampingPricing() {
 
         {/* Renta de Lotes */}
         <div className="mb-16">
-          <h3 className="text-center text-2xl font-bold text-[#6B3D2E] mb-8">Renta de Lotes</h3>
-          <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+          <h3 className="text-center text-2xl font-bold text-[#6B3D2E] mb-8">Renta de Lote</h3>
+          <div className="mx-auto flex max-w-3xl justify-center">
             {/* Lote 25m2 con auto */}
             <div className="relative flex flex-col items-center rounded-xl border border-[#62B5E5] bg-[#ffffff] p-8 shadow-md">
               <span className="absolute -top-3 rounded-full bg-[#62B5E5] px-4 py-1 text-xs font-semibold text-[#ffffff]">
-                Con Auto
+                Con Auto o sin auto
               </span>
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#62B5E5]/10">
                 <Car className="h-6 w-6 text-[#62B5E5]" />
               </div>
               <h3 className="text-lg font-bold text-[#6B3D2E]">Lote 25m²</h3>
               <div className="mt-4 mb-2">
-                <span className="text-5xl font-extrabold text-[#6B3D2E]">$435</span>
+                <span className="text-5xl font-extrabold text-[#6B3D2E]">$250</span>
               </div>
               <p className="text-sm text-[#6B3D2E]/70 font-serif mb-4">por noche</p>
               <div className="w-full rounded-lg bg-[#62B5E5]/5 p-4 text-sm text-[#6B3D2E]/70 font-serif leading-relaxed text-center">
-                <p>Espacio amplio de 25m² con lugar para estacionar tu vehiculo.</p>
+                <p>Espacio amplio de 25m² donde puedes acampar e incluir tu vehículo en el mismo lote, si lo deseas.</p>
               </div>
             </div>
 
-            {/* Lote 15m2 sin auto */}
-            <div className="relative flex flex-col items-center rounded-xl border border-[#d1d7dc] bg-[#ffffff] p-8 shadow-sm">
-              <span className="absolute -top-3 rounded-full bg-[#6B3D2E]/70 px-4 py-1 text-xs font-semibold text-[#ffffff]">
-                Sin Auto
-              </span>
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#00843D]/10">
-                <Tent className="h-6 w-6 text-[#00843D]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#6B3D2E]">Lote 15m²</h3>
-              <div className="mt-4 mb-2">
-                <span className="text-5xl font-extrabold text-[#6B3D2E]">$350</span>
-              </div>
-              <p className="text-sm text-[#6B3D2E]/70 font-serif mb-4">por noche</p>
-              <div className="w-full rounded-lg bg-[#00843D]/5 p-4 text-sm text-[#6B3D2E]/70 font-serif leading-relaxed text-center">
-                <p>Espacio de 15m² ideal para tienda de campaña.</p>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -69,7 +52,7 @@ export function CampingPricing() {
               </div>
               <h3 className="text-lg font-bold text-[#6B3D2E]">Casa 4 personas</h3>
               <div className="mt-4 mb-2">
-                <span className="text-5xl font-extrabold text-[#6B3D2E]">$385</span>
+                <span className="text-5xl font-extrabold text-[#6B3D2E]">$250</span>
               </div>
               <p className="text-sm text-[#6B3D2E]/70 font-serif mb-4">por noche</p>
             </div>
@@ -81,7 +64,7 @@ export function CampingPricing() {
               </div>
               <h3 className="text-lg font-bold text-[#6B3D2E]">Casa 6 personas</h3>
               <div className="mt-4 mb-2">
-                <span className="text-5xl font-extrabold text-[#6B3D2E]">$440</span>
+                <span className="text-5xl font-extrabold text-[#6B3D2E]">$300</span>
               </div>
               <p className="text-sm text-[#6B3D2E]/70 font-serif mb-4">por noche</p>
             </div>
@@ -105,14 +88,14 @@ export function CampingPricing() {
                 <Flame className="h-5 w-5 text-[#ED8B00]" />
               </div>
               <h4 className="font-bold text-[#6B3D2E]">Leña</h4>
-              <span className="text-2xl font-extrabold text-[#6B3D2E] mt-2">$70</span>
+              <span className="text-2xl font-extrabold text-[#6B3D2E] mt-2">$60</span>
             </div>
             <div className="flex flex-col items-center rounded-xl border border-[#d1d7dc] bg-[#ffffff] p-6 shadow-sm">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFD100]/20">
                 <Flame className="h-5 w-5 text-[#6B3D2E]" />
               </div>
               <h4 className="font-bold text-[#6B3D2E]">Ocote</h4>
-              <span className="text-2xl font-extrabold text-[#6B3D2E] mt-2">$30</span>
+              <span className="text-2xl font-extrabold text-[#6B3D2E] mt-2">$25</span>
             </div>
           </div>
         </div>

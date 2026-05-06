@@ -119,7 +119,7 @@ export function NavbarMenu() {
               }`}
             >
               <Waves className="h-4 w-4" />
-              Parque Acuatico
+              Parque Acuático
               <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${parqueDropdown ? "rotate-180" : ""}`} />
             </button>
             
@@ -249,7 +249,7 @@ export function NavbarMenu() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#62B5E5]/20">
                   <Waves className="h-5 w-5 text-[#62B5E5]" />
                 </span>
-                <span>Parque Acuatico</span>
+                <span>Parque Acuático</span>
               </div>
               <ChevronDown className={`h-5 w-5 text-[#62B5E5] transition-transform duration-200 ${mobileParqueOpen ? "rotate-180" : ""}`} />
             </button>
@@ -304,7 +304,7 @@ export function NavbarMenu() {
                     onClick={() => setMobileOpen(false)}
                   >
                     <Tent className="h-4 w-4 text-[#00843D]" />
-                    <span className="text-sm font-medium">Ver Zona Camping</span>
+                    <span className="text-sm font-medium">Ver Zona de Acampar</span>
                   </Link>
                 </li>
                 {campingLinks.map((link, index) => {
@@ -332,7 +332,7 @@ export function NavbarMenu() {
 
           {/* WhatsApp CTA */}
           <Link
-            href="https://wa.me/527721067996"
+            href="https://wa.me/527721067997"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 rounded-xl bg-[#00843D] px-4 py-3 text-[#ffffff] font-medium transition-all duration-200 hover:bg-[#006B31] active:scale-[0.98]"
