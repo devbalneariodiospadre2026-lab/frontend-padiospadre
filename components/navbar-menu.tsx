@@ -17,22 +17,41 @@ import {
   ChevronDown,
   Home,
   Info,
-  ScrollText
+  ScrollText,
+  Droplet,
+  Zap,
+  Clover,
+  Baby,
+  Trophy,
+  Eye,
+  ArrowDownToLine,
+  MapPin
 } from "lucide-react"
 
 const parqueAcuaticoLinks = [
-  { label: "Inicio", href: "/#inicio", icon: Home },
-  { label: "Atracciones", href: "/#atracciones", icon: Waves },
+  { label: "Inicio", href: "/", icon: Home },
   { label: "Servicios", href: "/#servicios", icon: Sparkles },
-  { label: "Precios", href: "/#precios", icon: DollarSign },
+  { label: "Precios", href: "/precios", icon: DollarSign },
+  { label: "Renta", href: "/#renta", icon: Package },
   { label: "Restaurante", href: "/#restaurante", icon: Utensils },
   { label: "Bar", href: "/#bar", icon: Wine },
   { label: "Contacto", href: "/#contacto", icon: Phone },
 ]
 
+const atraccionesLinks = [
+  { label: "Playa Sirena", href: "/atracciones/playa-sirena", icon: Droplet },
+  { label: "Bahía Pirata", href: "/atracciones/bahia-pirata", icon: Zap },
+  { label: "Isla Aventura", href: "/atracciones/isla-aventura", icon: Clover },
+  { label: "Kraken", href: "/atracciones/kraken", icon: Baby },
+  { label: "Toboganes", href: "/atracciones/toboganes", icon: Trophy },
+  { label: "Ojo de Agua", href: "/atracciones/ojo-de-agua", icon: Waves },
+  { label: "Trébol", href: "/atracciones/alberca-trebol", icon: Eye },
+  { label: "Familiar", href: "/atracciones/alberca-familiar", icon: ArrowDownToLine },
+]
+
 const campingLinks = [
   { label: "Informacion", href: "/acampar#informacion", icon: Info },
-  { label: "Precios", href: "/acampar#precios", icon: DollarSign },
+  { label: "Precios Camping", href: "/acampar#precios", icon: DollarSign },
   { label: "Reglamento", href: "/acampar#reglamento", icon: ScrollText },
 ]
 
@@ -40,11 +59,14 @@ export function NavbarMenu() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [parqueDropdown, setParqueDropdown] = useState(false)
+  const [atraccionesDropdown, setAtraccionesDropdown] = useState(false)
   const [campingDropdown, setCampingDropdown] = useState(false)
   const [mobileParqueOpen, setMobileParqueOpen] = useState(false)
+  const [mobileAtraccionesOpen, setMobileAtraccionesOpen] = useState(false)
   const [mobileCampingOpen, setMobileCampingOpen] = useState(false)
   
   const parqueRef = useRef<HTMLLIElement>(null)
+  const atraccionesRef = useRef<HTMLLIElement>(null)
   const campingRef = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
@@ -71,6 +93,9 @@ export function NavbarMenu() {
     const handleClickOutside = (event: MouseEvent) => {
       if (parqueRef.current && !parqueRef.current.contains(event.target as Node)) {
         setParqueDropdown(false)
+      }
+      if (atraccionesRef.current && !atraccionesRef.current.contains(event.target as Node)) {
+        setAtraccionesDropdown(false)
       }
       if (campingRef.current && !campingRef.current.contains(event.target as Node)) {
         setCampingDropdown(false)
@@ -110,6 +135,7 @@ export function NavbarMenu() {
               type="button"
               onClick={() => {
                 setParqueDropdown(!parqueDropdown)
+                setAtraccionesDropdown(false)
                 setCampingDropdown(false)
               }}
               className={`flex items-center gap-1 text-sm font-medium transition-colors duration-300 ${
@@ -118,8 +144,8 @@ export function NavbarMenu() {
                   : "text-[#ffffff]/90 hover:text-[#FFD100]"
               }`}
             >
-              <Waves className="h-4 w-4" />
-              Parque Acuático
+              <Home className="h-4 w-4" />
+              Parque Acuatico
               <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${parqueDropdown ? "rotate-180" : ""}`} />
             </button>
             
@@ -146,6 +172,49 @@ export function NavbarMenu() {
             </div>
           </li>
 
+          {/* Atracciones Dropdown */}
+          <li className="relative" ref={atraccionesRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setAtraccionesDropdown(!atraccionesDropdown)
+                setParqueDropdown(false)
+                setCampingDropdown(false)
+              }}
+              className={`flex items-center gap-1 text-sm font-medium transition-colors duration-300 ${
+                scrolled
+                  ? "text-[#6B3D2E]/70 hover:text-[#62B5E5]"
+                  : "text-[#ffffff]/90 hover:text-[#FFD100]"
+              }`}
+            >
+              <MapPin className="h-4 w-4" />
+              Atracciones
+              <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${atraccionesDropdown ? "rotate-180" : ""}`} />
+            </button>
+            
+            {/* Dropdown Menu */}
+            <div className={`absolute top-full left-0 mt-2 w-60 rounded-xl bg-[#ffffff] shadow-xl border border-[#d1d7dc] overflow-hidden transition-all duration-200 origin-top ${
+              atraccionesDropdown ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
+            }`}>
+              <div className="py-2 max-h-80 overflow-y-auto">
+                {atraccionesLinks.map((link, index) => {
+                  const Icon = link.icon
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`flex items-center gap-3 px-4 py-2.5 text-sm text-[#6B3D2E] hover:bg-[#62B5E5]/10 hover:text-[#62B5E5] transition-colors`}
+                      onClick={() => setAtraccionesDropdown(false)}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {link.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          </li>
+
           {/* Zona de Acampar Dropdown */}
           <li className="relative" ref={campingRef}>
             <button
@@ -153,6 +222,7 @@ export function NavbarMenu() {
               onClick={() => {
                 setCampingDropdown(!campingDropdown)
                 setParqueDropdown(false)
+                setAtraccionesDropdown(false)
               }}
               className={`flex items-center gap-1 text-sm font-medium transition-colors duration-300 ${
                 scrolled
@@ -176,7 +246,7 @@ export function NavbarMenu() {
                   onClick={() => setCampingDropdown(false)}
                 >
                   <Tent className="h-4 w-4" />
-                  Ver Zona de Acampar
+                  Ver Zona Camping
                 </Link>
                 {campingLinks.map((link) => {
                   const Icon = link.icon
@@ -249,7 +319,7 @@ export function NavbarMenu() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#62B5E5]/20">
                   <Waves className="h-5 w-5 text-[#62B5E5]" />
                 </span>
-                <span>Parque Acuático</span>
+                <span>Parque Acuatico</span>
               </div>
               <ChevronDown className={`h-5 w-5 text-[#62B5E5] transition-transform duration-200 ${mobileParqueOpen ? "rotate-180" : ""}`} />
             </button>
@@ -270,6 +340,47 @@ export function NavbarMenu() {
                         onClick={() => setMobileOpen(false)}
                       >
                         <Icon className="h-4 w-4 text-[#62B5E5]" />
+                        <span className="text-sm">{link.label}</span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </div>
+
+          {/* Atracciones Section */}
+          <div className="mb-2">
+            <button
+              type="button"
+              onClick={() => setMobileAtraccionesOpen(!mobileAtraccionesOpen)}
+              className="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#ED8B00]/10 text-[#6B3D2E] font-medium"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ED8B00]/20">
+                  <MapPin className="h-5 w-5 text-[#ED8B00]" />
+                </span>
+                <span>Atracciones</span>
+              </div>
+              <ChevronDown className={`h-5 w-5 text-[#ED8B00] transition-transform duration-200 ${mobileAtraccionesOpen ? "rotate-180" : ""}`} />
+            </button>
+            
+            <div className={`overflow-hidden transition-all duration-300 ${mobileAtraccionesOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}>
+              <ul className="mt-2 ml-4 space-y-1">
+                {atraccionesLinks.map((link, index) => {
+                  const Icon = link.icon
+                  return (
+                    <li 
+                      key={link.href}
+                      style={{ transitionDelay: mobileAtraccionesOpen ? `${index * 30}ms` : "0ms" }}
+                      className={`transition-all duration-200 ${mobileAtraccionesOpen ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}
+                    >
+                      <Link
+                        href={link.href}
+                        className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-[#6B3D2E] hover:bg-[#ED8B00]/10 hover:text-[#ED8B00] transition-colors ${index === 0 ? "font-medium" : ""}`}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <Icon className="h-4 w-4 text-[#ED8B00]" />
                         <span className="text-sm">{link.label}</span>
                       </Link>
                     </li>
@@ -304,7 +415,7 @@ export function NavbarMenu() {
                     onClick={() => setMobileOpen(false)}
                   >
                     <Tent className="h-4 w-4 text-[#00843D]" />
-                    <span className="text-sm font-medium">Ver Zona de Acampar</span>
+                    <span className="text-sm font-medium">Ver Zona Camping</span>
                   </Link>
                 </li>
                 {campingLinks.map((link, index) => {
@@ -332,7 +443,7 @@ export function NavbarMenu() {
 
           {/* WhatsApp CTA */}
           <Link
-            href="https://wa.me/527721067997"
+            href="https://wa.me/527721067996"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 rounded-xl bg-[#00843D] px-4 py-3 text-[#ffffff] font-medium transition-all duration-200 hover:bg-[#006B31] active:scale-[0.98]"

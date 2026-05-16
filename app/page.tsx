@@ -20,7 +20,6 @@ export default function Page() {
     <main>
       <NavbarMenu />
       <Hero />
-      <AtracctionsCarrucel/>
       <Services />
       <Stats />
       <Pricing />
