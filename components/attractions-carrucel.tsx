@@ -23,7 +23,6 @@ import {
 import { ScrollAnimation, StaggerContainer } from "@/components/scroll-animation"
 
 const attractions = [
-
     {
         title: "Playa sirena",
         description: "Una de las atracciones más divertidas de Hidalgo, ideal para disfrutar en familia y crear momentos inolvidables. Esta impresionante alberca de olas tiene capacidad para 1,200 personas y además cuenta con un área infantil, perfecta para los más pequeños.",
@@ -39,6 +38,7 @@ const attractions = [
         profundidad: ".30 m - 1.70 m de profundidad",
         horario: "12:00 pm a 4:00 pm",
         capacidad: "500 personas",
+        
     },
 
 
