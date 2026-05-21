@@ -14,6 +14,7 @@ import { Reglamento } from "@/components/reglamento"
 import { Testimonials } from "@/components/testimonials"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
+import { PricingCTA } from "@/components/pricing-cta";
 
 export default function Page() {
   return (
@@ -22,7 +23,7 @@ export default function Page() {
       <Hero />
       <Services />
       <Stats />
-      <Pricing />
+      <PricingCTA/>
       <Restaurante />
       <CafeteriaAncla />
       <AbismoBar />
